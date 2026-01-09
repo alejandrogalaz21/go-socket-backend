@@ -1,0 +1,51 @@
+# =========================
+# Go
+# =========================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace
+/go.work
+/go.work.sum
+
+# Vendor (si usas go mod vendor)
+/vendor/
+
+# =========================
+# Build & binaries
+# =========================
+/bin/
+/dist/
+/build/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# IDEs & Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Env files
+# =========================
+.env
+.env.*
