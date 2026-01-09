@@ -8,17 +8,13 @@ import (
 )
 
 func main() {
-	// Inicializar Socket.IO
-	server := socket.InitSocket()
+	hub := socket.NewHub()
+	go hub.Run()
 
-	// Endpoint requerido para Socket.IO
-	http.Handle("/socket.io/", server)
-
-	// Health check
-	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`{"status":"ok"}`))
+	http.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
+		socket.ServeWS(hub, w, r)
 	})
 
-	log.Println("🚀 Server running on port 3330")
+	log.Println("🟢 WebSocket server running on :3330")
 	log.Fatal(http.ListenAndServe(":3330", nil))
 }
